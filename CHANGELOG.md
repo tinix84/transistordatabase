@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+## [1.1.0] - 2026-12-25
+
 ### Added
+- **Native waveform evaluation**: `native_waveform.evaluate_native_waveform(device, selection, case)` calculates losses from supplied waveforms with explicitly selected native curves. This is the entry point for ntbees2.
 - **Loss-balanced DCM topology sweeps**: Python line and contour sweeps now reuse the scalar DCM solve for Buck, Boost, inverting Buck-Boost, and Flyback. Exact-condition curve requirements, coordinate-specific failures, per-point power/volt-second residuals, channel-only scope, and JSON provenance are shown in the web workflow; the existing 2,500-point contour cap remains.
 - **Loss-balanced DCM topology comparison**: Compares all four scalar-supported converters at one requested SI boundary, retaining per-topology curve/domain errors and both scalar balance residuals. Ranking is explicitly an included channel-conduction efficiency proxy, not total converter efficiency.
 - **Boost semiconductor Pareto screen**: Compares channel-conduction loss, package-body volume, and sourced one-unit USD cost at one shared Boost CCM boundary. Invalid catalog metadata and device/curve failures stay local to each candidate; the browser exports request provenance and outcomes.
@@ -16,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Web transistor curves**: Users can edit saved channel, switching-energy, gate-charge, SOA, and capacitance curves in place. Updates target the selected raw curve and preserve unrelated legacy data; stale edits are rejected when the curve changes after it was loaded. Saved curves also open in an in-app plot with displayed units, including gate-charge conversion from C to nC.
 
 ### Changed
+- **Runtime dependencies**: Test, browser, web and Qt packages are now in the `dev`, `webgui` and `legacy-qt` extras. A plain install is headless.
+- **Quiet load**: `Transistor` no longer prints "generated / loaded successfully" for each load.
 - **Advanced web thermal comparison**: Displays stored switch and diode transient measurements separately and overlays Foster-model curves only when valid paired parameters are available. Missing parameters no longer produce a constant total-resistance fallback.
 
 
@@ -336,7 +342,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the database
 - Matlab-Exporter
 
-[Unreleased]: https://github.com/upb-lea/transistordatabase/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/upb-lea/transistordatabase/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/upb-lea/transistordatabase/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/upb-lea/transistordatabase/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/upb-lea/transistordatabase/compare/v0.6.0...v1.0.0
 [0.6.0]: https://github.com/upb-lea/transistordatabase/compare/0.5.1...v0.6.0

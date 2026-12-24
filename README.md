@@ -1,5 +1,5 @@
-<!-- Last modified: 2026-11-27 -->
-<!-- Version: 1.0.1 -->
+<!-- Last modified: 2026-12-25 -->
+<!-- Version: 1.1.0 -->
 
 # Transistor Database
 
